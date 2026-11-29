@@ -188,6 +188,8 @@ game_core the_game(
 // HEX1:HEX0 = player's total
 wire [6:0] pv_ones;
 wire [6:0] pv_tens;
+wire [6:0] rv_ones;
+wire [6:0] rv_tens;
 
 three_decimal_vals_w_neg player_display(
 	.val({2'b00, player_val}),
@@ -195,13 +197,35 @@ three_decimal_vals_w_neg player_display(
 	.seg7_dig1(pv_tens)
 );
 
+three_decimal_vals_w_neg result_display(
+	.val({5'b00000, result}),
+	.seg7_dig0(rv_ones),
+	.seg7_dig1(rv_tens)
+);
+// HEX5:HEX4 = dealer's total
+wire [6:0] dv_ones;
+wire [6:0] dv_tens;
+
+three_decimal_vals_w_neg dealer_display(
+	.val({2'b00, dealer_val}),
+	.seg7_dig0(dv_ones),
+	.seg7_dig1(dv_tens)
+);
 
 assign HEX0 = pv_ones;
 assign HEX1 = pv_tens;
+
+// ---- used for debugging, removed from the final game since the player should not know the total value of the dealers hand until the reveal. ----
+//assign HEX2 = rv_ones;
+//assign HEX3 = rv_tens;                 
+//assign HEX4 = dv_ones;
+//assign HEX5 = dv_tens;
+
 assign HEX2 = 1'b0;
 assign HEX3 = 1'b0;                 
 assign HEX4 = 1'b0;
 assign HEX5 = 1'b0;
+
 
 // status LEDs
 assign LEDR[0]   = deck_ready;
