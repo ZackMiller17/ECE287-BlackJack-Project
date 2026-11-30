@@ -1,3 +1,5 @@
+// Created using vga_driver.v (Prof. Peter Jamieson, ECE 287, 2024) as an example
+
 module blackjack_controller (
     input pixel_clk,
     input reset,
