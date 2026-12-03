@@ -1,19 +1,19 @@
 module deck(
 	input clk,
 	input rst,              // active low reset
-	input build,              // 1-clock pulse: rebuild the deck in order
+	input build,              //build the deck in order
 	output ready,             // 1 when the deck is built and can be used
 	input swap_en,            // 1 = swap positions swap_i and swap_j this clock
 	input [5:0] swap_i,
 	input [5:0] swap_j,
-	input [5:0] rd_idx,       // position to look at (0..51)
+	input [5:0] rd_idx,       // position to look at
 	output [5:0] rd_card      // the card at that position: {suit, rank}
 );
 
 reg [5:0] mem [0:51];         // the 52 cards, 6 bits each
 
 reg [5:0] k;                  // position being written during the build
-reg [3:0] rank;               // 1..13   (1 = Ace, 11 = J, 12 = Q, 13 = K)
+reg [3:0] rank;               // 1- 13   (1 = Ace, 11 = J, 12 = Q, 13 = K)
 reg [1:0] suit;               // 0 hearts, 1 diamonds, 2 spades, 3 clubs
 reg built;
 
